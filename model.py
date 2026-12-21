@@ -123,3 +123,11 @@ def softmax_attention_weights(masked_scores): #B,H,T,T
 
     return numerator/denominator
 
+# Step 13 - attention_context
+import numpy as np
+
+def attention_context(attn_weights, v):
+    # TODO: multiply attention weights by the value tensor to produce per-token context vectors
+    head_output = attn_weights @ v
+    return head_output
+
