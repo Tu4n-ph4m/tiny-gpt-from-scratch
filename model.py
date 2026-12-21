@@ -59,3 +59,13 @@ def make_batches(data, batch_size, block_size, rng):
 
     return np.stack(X), np.stack(Y)
 
+# Step 6 - token_embedding_lookup
+def token_embedding_lookup(token_ids, embedding_table):
+    # TODO: return embedding vectors for each token id, output shape (B, T, d_model)
+    token_embeddings = []
+
+    for token_id in token_ids:
+        token_embeddings.append(embedding_table[token_id])
+
+    return np.array(token_embeddings)
+
