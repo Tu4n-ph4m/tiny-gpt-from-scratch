@@ -102,3 +102,13 @@ def scale_attention_scores(scores, head_dim):
     # TODO: rescale raw attention scores by 1/sqrt(head_dim) for stable softmax
     return scores/head_dim**0.5
 
+# Step 11 - apply_causal_mask
+import numpy as np
+
+def apply_causal_mask(scores):
+    # TODO: build an upper-triangular causal mask and fill future positions in scores with -inf
+    T = scores.shape[-1]
+    mask = np.triu(np.full((T,T),-np.inf), k = 1)
+    applied_scores = scores + mask
+    return applied_scores
+
