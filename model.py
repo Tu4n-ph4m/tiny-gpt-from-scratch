@@ -69,3 +69,14 @@ def token_embedding_lookup(token_ids, embedding_table):
 
     return np.array(token_embeddings)
 
+# Step 7 - add_positional_embeddings
+import numpy as np
+
+def add_positional_embeddings(token_embeds, pos_embedding_table):
+    # TODO: add learned positional embeddings (sliced to length T) to token embeddings
+    B, T, D = token_embeds.shape
+    pos_embeds = pos_embedding_table[:T]
+    learned_pos_embs = token_embeds + pos_embeds
+
+    return learned_pos_embs
+
