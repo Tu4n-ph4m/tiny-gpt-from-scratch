@@ -112,3 +112,14 @@ def apply_causal_mask(scores):
     applied_scores = scores + mask
     return applied_scores
 
+# Step 12 - softmax_attention_weights
+import numpy as np
+
+def softmax_attention_weights(masked_scores): #B,H,T,T
+    # TODO: apply a numerically stable softmax over the last axis of masked_scores
+    max_scores = np.max(masked_scores,axis = -1, keepdims = True) #B,H,T,1
+    numerator = np.exp(masked_scores-max_scores)
+    denominator = np.sum(numerator,axis = -1, keepdims = True)
+
+    return numerator/denominator
+
