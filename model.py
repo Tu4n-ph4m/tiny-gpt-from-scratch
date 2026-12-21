@@ -35,3 +35,12 @@ def encode_text(text, char_to_id):
 
     return np.array(ids,dtype = np.int64)
 
+# Step 4 - decode_ids
+def decode_ids(ids, id_to_char):
+    # TODO: convert a sequence of integer token ids back into the original string
+    text = ''
+    for id in ids:
+        text = text+(id_to_char[id])
+    
+    return text
+
