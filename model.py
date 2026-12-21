@@ -95,3 +95,10 @@ def compute_attention_scores(q, k):
     # TODO: return raw attention scores Q @ K^T over the last two dims, shape (..., T, T)
     return q @ k.swapaxes(-1,-2)
 
+# Step 10 - scale_attention_scores
+import numpy as np
+
+def scale_attention_scores(scores, head_dim):
+    # TODO: rescale raw attention scores by 1/sqrt(head_dim) for stable softmax
+    return scores/head_dim**0.5
+
