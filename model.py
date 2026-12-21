@@ -44,3 +44,18 @@ def decode_ids(ids, id_to_char):
     
     return text
 
+# Step 5 - make_batches
+import numpy as np
+
+def make_batches(data, batch_size, block_size, rng):
+    # TODO: sample batch_size random windows of length block_size from data and return (x, y) where y is x shifted by one.
+    X, Y = [], []
+    for size in range(batch_size):
+        i = rng.integers(0,len(data)- block_size)
+        x = data[i:i+block_size]
+        y = data[i+1:i+block_size+1]
+        X.append(x)
+        Y.append(y)
+
+    return np.stack(X), np.stack(Y)
+
