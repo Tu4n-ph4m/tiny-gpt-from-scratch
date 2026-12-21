@@ -155,3 +155,25 @@ def merge_heads(x):
 
     return x
 
+# Step 16 - project_qkv
+def project_qkv(x, w_q, b_q, w_k, b_k, w_v, b_v):
+    # TODO: project x into separate query, key, and value tensors via three linear projections.
+    if b_q is not None:
+
+        q = x @ w_q + b_q
+    else:
+        q = x @ w_q
+    if b_k is not None:
+
+        k = x @ w_k + b_k
+    else:
+        k = x @ w_k
+
+    if b_v is not None:
+
+        v = x @ w_v + b_v
+    else:
+        v = x @ w_v
+
+    return q, k, v
+
