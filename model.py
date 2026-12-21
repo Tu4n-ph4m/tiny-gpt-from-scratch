@@ -240,3 +240,10 @@ def ffn_first_layer(x, w1, b1):
 
     return non_linear
 
+# Step 22 - ffn_second_layer
+import numpy as np
+
+def ffn_second_layer(h, w2, b2):
+    # TODO: project hidden activations back to the model dimension via a linear map
+    return linear_projection(h, w2, b2)
+
