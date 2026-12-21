@@ -307,3 +307,14 @@ def project_to_vocab_logits(hidden_states, w_out, b_out):
     # TODO: project (B, T, d_model) hidden states to (B, T, vocab_size) logits
     return linear_projection(hidden_states, w_out,b_out)
 
+# Step 30 - gpt_forward
+def gpt_forward(token_ids, params, num_heads):
+    # TODO: Run the full GPT forward pass to produce next-token logits of shape (B, T, vocab_size).
+    token_embs = token_embedding_lookup(token_ids, params['token_embedding'])
+    x = add_positional_embeddings(token_embs,params['pos_embedding'])
+    x = gpt_backbone(x, params['blocks'], num_heads)
+    x = layer_norm(x, params['ln_f_gamma'], params['ln_f_beta'])
+    x = project_to_vocab_logits(x, params['w_out'], params['b_out'])    
+
+    return x
+
