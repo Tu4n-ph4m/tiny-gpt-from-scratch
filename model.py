@@ -90,3 +90,8 @@ def linear_projection(x, weight, bias):
     else:
         return x @ weight + bias
 
+# Step 9 - compute_attention_scores
+def compute_attention_scores(q, k):
+    # TODO: return raw attention scores Q @ K^T over the last two dims, shape (..., T, T)
+    return q @ k.swapaxes(-1,-2)
+
