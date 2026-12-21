@@ -144,3 +144,14 @@ def split_heads(x, num_heads):
     x = x.swapaxes(-2,-3)
     return x
 
+# Step 15 - merge_heads
+import numpy as np
+
+def merge_heads(x):
+    # TODO: merge (B, num_heads, T, head_dim) back into (B, T, num_heads * head_dim)
+    B, num_heads, T, head_dim = x.shape
+    x = x.swapaxes(-2,-3)
+    x = x.reshape(B,T,num_heads * head_dim)
+
+    return x
+
