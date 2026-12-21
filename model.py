@@ -16,3 +16,11 @@ def build_char_vocab(text):
 
     return dict_char
 
+# Step 2 - build_id_to_char
+def build_id_to_char(char_to_id):
+    # TODO: invert the char->id dict into an id->char dict for decoding
+    id_to_char = dict()
+    for char,i in char_to_id.items():
+        id_to_char[i] = char
+    return id_to_char
+
