@@ -318,3 +318,21 @@ def gpt_forward(token_ids, params, num_heads):
 
     return x
 
+# Step 31 - cross_entropy_language_modeling_loss
+def cross_entropy_language_modeling_loss(logits, targets):
+    # TODO: compute the mean cross-entropy loss over all (batch, seq) positions.
+    B, T, V = logits.shape
+
+    z = logits - np.max(logits, axis = -1, keepdims = True)
+    softmaxed = np.exp(z)/np.sum(np.exp(z), axis = -1, keepdims = True)
+    log_softmaxed = np.log(softmaxed)
+
+    # Extract correct token
+    correct = np.take_along_axis(
+        log_softmaxed, targets[..., None], axis=-1
+    )  # (B, T, 1)
+
+    loss = -np.mean(correct)
+
+    return loss
+
