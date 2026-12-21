@@ -222,3 +222,11 @@ def masked_multi_head_self_attention(x, params, num_heads):
 
     return merged_outputs
 
+# Step 20 - gelu_activation
+import numpy as np
+
+def gelu_activation(x):
+    return 0.5 * x * (
+        1 + np.tanh(np.sqrt(2 / np.pi) * (x + 0.044715 * x**3))
+    )
+
