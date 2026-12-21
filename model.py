@@ -80,3 +80,13 @@ def add_positional_embeddings(token_embeds, pos_embedding_table):
 
     return learned_pos_embs
 
+# Step 8 - linear_projection
+import numpy as np
+
+def linear_projection(x, weight, bias):
+    # TODO: apply a generic dense linear projection x @ weight + bias (bias may be None)
+    if bias is None:
+        return x @ weight 
+    else:
+        return x @ weight + bias
+
