@@ -247,3 +247,13 @@ def ffn_second_layer(h, w2, b2):
     # TODO: project hidden activations back to the model dimension via a linear map
     return linear_projection(h, w2, b2)
 
+# Step 23 - position_wise_feed_forward
+import numpy as np
+
+def position_wise_feed_forward(x, params):
+    # TODO: assemble the two-layer position-wise feed-forward network using params
+    h1 = ffn_first_layer(x, params['w1'], params['b1'])
+    h2 = ffn_second_layer(h1, params['w2'], params['b2'])
+
+    return h2
+
