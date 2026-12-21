@@ -286,7 +286,7 @@ def transformer_block(x, params, num_heads):
     layer_norm1 = layer_norm(x, params['ln1_gamma'], params['ln1_beta'])
     masked_attention_output = masked_multi_head_self_attention(layer_norm1, params['attn'], num_heads)
     h = x + masked_attention_output
-    layer_norm2 = layer_norm(x, params['ln2_gamma'], params['ln2_beta'])
+    layer_norm2 = layer_norm(h, params['ln2_gamma'], params['ln2_beta'])
     pre_output = position_wise_feed_forward(layer_norm2, params['ffn'])
     output = pre_output + h
 
