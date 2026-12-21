@@ -199,3 +199,13 @@ def multi_head_scaled_dot_product_attention(q, k, v, num_heads):
     head_outputs = attention_context(attn_weights, v) # B, H, T, d_heads
     return head_outputs
 
+# Step 18 - merge_and_output_project
+import numpy as np
+
+def merge_and_output_project(head_context, w_o, b_o):
+    # TODO: merge the per-head context tensors and apply the output linear projection.
+    B, H, T, h_dims = head_context.shape
+    merged_heads = merge_heads(head_context)
+    merged_output = linear_projection(merged_heads, w_o, b_o)
+    return merged_output
+
