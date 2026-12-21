@@ -131,3 +131,16 @@ def attention_context(attn_weights, v):
     head_output = attn_weights @ v
     return head_output
 
+# Step 14 - split_heads
+import numpy as np
+
+def split_heads(x, num_heads):
+    """Reshape (B, T, d_model) into (B, num_heads, T, head_dim)."""
+    # TODO: split the last axis into (num_heads, head_dim) and move heads in front of T
+    B,T, d_model = x.shape
+    H = num_heads
+    head_dim = d_model // num_heads
+    x = x.reshape(B,T,H,head_dim)
+    x = x.swapaxes(-2,-3)
+    return x
+
