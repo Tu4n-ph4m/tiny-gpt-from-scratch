@@ -272,3 +272,10 @@ def layer_norm(x, gamma, beta, eps=1e-5):
     x = gamma * (x-mean)/np.sqrt(var+eps) + beta
     return x
 
+# Step 26 - pre_norm_residual_sublayer
+import numpy as np
+
+def pre_norm_residual_sublayer(x, gamma, beta, sublayer_fn):
+    # TODO: apply pre-norm residual pattern: x + sublayer_fn(layer_norm(x))
+    return x + sublayer_fn(layer_norm(x, gamma, beta))
+
