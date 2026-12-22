@@ -379,3 +379,29 @@ def init_gpt_parameters(vocab_size, max_seq_len, d_model, num_heads, d_ff, num_l
         params['blocks'].append(block)
     return params
 
+# Step 33 - collect_parameters
+def collect_parameters(params):
+    plist = []
+
+    # 1. Embeddings
+    plist.append(params["token_embedding"])
+    plist.append(params["positional_embedding"])
+
+    # 2. Transformer blocks
+    for block in params["blocks"]:
+        for value in block.values():
+            if isinstance(value, dict):
+                plist.extend(value.values())
+            else:
+                plist.append(value)
+
+    # 3. Final LayerNorm
+    plist.append(params["ln_f_gamma"])
+    plist.append(params["ln_f_beta"])
+
+    # 4. Output projection
+    plist.append(params["w_out"])
+    plist.append(params["b_out"])
+
+    return plist
+
