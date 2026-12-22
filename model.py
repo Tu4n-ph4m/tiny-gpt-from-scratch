@@ -336,3 +336,46 @@ def cross_entropy_language_modeling_loss(logits, targets):
 
     return loss
 
+# Step 32 - init_gpt_parameters
+def init_gpt_parameters(vocab_size, max_seq_len, d_model, num_heads, d_ff, num_layers, seed=0):
+    # TODO: build a nested dict of all trainable GPT arrays (embeddings, blocks, final norm, head).
+    rng = np.random.default_rng(seed) #seed of random generator
+    def init_weights(*shape):
+        return rng.normal(0,0.02, size = shape)
+
+    params = {
+        "token_embedding": init_weights(vocab_size, d_model),
+        "positional_embedding": init_weights(max_seq_len, d_model),
+        "blocks":[],
+        "ln_f_gamma": np.ones(d_model),
+        "ln_f_beta": np.zeros(d_model),
+        "w_out": init_weights(d_model, vocab_size),
+        "b_out": np.zeros(vocab_size)
+
+    }
+    for _ in range(num_layers):
+        block = {
+            "ln1_gamma": np.ones(d_model),
+            "ln1_beta": np.zeros(d_model),
+            "attn": {
+            "w_q": init_weights(d_model, d_model),
+            "w_k": init_weights(d_model, d_model),
+            "w_v": init_weights(d_model, d_model),
+            "w_o": init_weights(d_model, d_model),
+            "b_q": np.zeros(d_model),
+            "b_k": np.zeros(d_model),
+            "b_v": np.zeros(d_model),
+            "b_o": np.zeros(d_model)
+            },
+            "ln2_gamma": np.ones(d_model),
+            "ln2_beta": np.zeros(d_model),
+            "ffn": {
+            "w1": init_weights(d_model, d_ff),
+            "b1": np.zeros(d_ff),
+            "w2": init_weights(d_ff, d_model),
+            "b2": np.zeros(d_model)
+        }
+        }
+        params['blocks'].append(block)
+    return params
+
